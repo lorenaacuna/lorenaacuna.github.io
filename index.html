@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--
+    Adapted from Plain Academic by Vasilios Mavroudis.
+    Original template released under the Simplified BSD License / FreeBSD (2-clause) License.
+    https://github.com/mavroudisv/plain-academic
+
+    BEFORE PUBLISHING:
+    1. Replace [new institutional email] below with your actual email address.
+       You can optionally wrap it in a mailto: link.
+    2. Export GASTLI_webpage.pdf as GASTLI_webpage.png (preferably 1200–1800 px wide)
+       and upload the PNG to the same directory as index.html.
+       PDF files cannot reliably be displayed using an HTML img element.
+       Keep the original PDF alongside the PNG for the full-resolution figure link.
+    3. Keep foto.jpg, MR_Intro.jpg, mantle_plot.jpg, cv_lorena_acuna.pdf
+       and PhD_Thesis.pdf in the website directory. Filenames are case-sensitive.
+    4. Review the selected publications and replace the CV PDF if necessary.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lorena Acuña-Aguirre, astrophysicist and la Caixa Junior Leader Fellow at IAA-CSIC. Research on exoplanet interiors, atmospheres and scientific modelling.">
+  <title>Lorena Acuña-Aguirre | Astrophysicist</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292f34;
+      --muted: #565e65;
+      --link: #245c86;
+      --rule: #dce1e5;
+      --nav: #24292e;
+      --paper: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      line-height: 1.68;
+      overflow-wrap: anywhere;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--link); text-underline-offset: .15em; }
+    a:hover { color: #173d5c; }
+    a:focus-visible { outline: 3px solid #b66c20; outline-offset: 4px; }
+    p { margin: 0 0 1rem; }
+    h1, h2, h3 { line-height: 1.25; color: var(--ink); margin: 0 0 .85rem; }
+    h1 { font-size: clamp(2rem, 5vw, 2.65rem); letter-spacing: -.025em; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2rem); letter-spacing: -.02em; }
+    h3 { font-size: 1.3rem; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .skip-link {
+      position: absolute; top: .5rem; left: .5rem;
+      transform: translateY(-180%);
+      background: white; color: var(--ink); padding: .6rem 1rem; z-index: 10;
+    }
+    .skip-link:focus { transform: none; }
+    .navbar { background: var(--nav); }
+    .navbar ul {
+      display: flex; flex-wrap: wrap; gap: .1rem 1.45rem;
+      list-style: none; padding: .45rem 0; margin: 0;
+    }
+    .navbar a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      color: #fff; text-decoration: none; font-size: 15px;
+    }
+    .navbar a:hover, .navbar a:focus-visible { color: #fff; text-decoration: underline; }
+    main { padding-top: 3.1rem; }
+    .intro {
+      display: grid; grid-template-columns: minmax(0, 1fr) 235px;
+      column-gap: 3rem; align-items: start;
+      padding-bottom: 2rem;
+    }
+    .intro-text { min-width: 0; }
+    .position {
+      font-size: 1.13rem; font-weight: 600; color: var(--muted);
+      margin-bottom: 1.35rem;
+    }
+    .profile { min-width: 0; font-size: .92rem; }
+    .profile-photo {
+      width: 226px; max-width: 100%; height: auto;
+      border-radius: 3px; margin-bottom: 1rem;
+    }
+    .profile ul { list-style: none; padding: 0; margin: 0; }
+    .profile li { margin-bottom: .35rem; }
+    .content-section { border-top: 1px solid var(--rule); padding: 2.2rem 0 1rem; }
+    .content-section > p, .topic > p, .publication-list { max-width: 76ch; }
+    .topic { margin: 1.8rem 0 2.4rem; }
+    .topic + .topic { padding-top: 1.7rem; border-top: 1px solid var(--rule); }
+    .case-studies { color: var(--muted); font-size: .94rem; }
+    figure { margin: 1.5rem 0; max-width: 760px; }
+    figure img { margin: 0 auto; }
+    .figure-wide { width: 633px; }
+    .figure-mass-radius { width: 287px; }
+    .figure-mantle { width: 476px; }
+    figcaption {
+      margin: .75rem auto 0; max-width: 72ch; font-size: .88rem;
+      color: var(--muted); line-height: 1.5; text-align: center;
+    }
+    .figure-link { display: block; margin-top: .35rem; }
+    .image-fallback {
+      border: 1px solid var(--rule); background: #f7f8f9;
+      padding: 1.25rem; text-align: center; color: var(--muted);
+      font-size: .95rem;
+    }
+    .publication-list { margin: .4rem 0 1.6rem; padding-left: 1.25rem; }
+    .publication-list li { margin-bottom: .6rem; padding-left: .2rem; }
+    .software-links { margin: .4rem 0 1.2rem; padding-left: 1.25rem; }
+    footer {
+      border-top: 1px solid var(--rule); color: var(--muted);
+      margin-top: 2rem; padding: 1.5rem 0 2rem; font-size: .85rem;
+    }
+
+    @media (max-width: 740px) {
+      .container { padding: 0 20px; }
+      main { padding-top: 1.8rem; }
+      .intro { grid-template-columns: 1fr; gap: 1.2rem; padding-bottom: 1.7rem; }
+      .profile { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1rem 1.5rem; }
+      .profile-photo { width: 145px; margin: 0; }
+      .profile-details { flex: 1 1 180px; }
+      .navbar ul { justify-content: flex-start; gap: 0 1.15rem; }
+      .content-section { padding-top: 1.7rem; }
+    }
+    @media (max-width: 380px) {
+      .container { padding: 0 16px; }
+      .navbar ul { gap: 0 .9rem; }
+      .profile-photo { width: 125px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#one">Skip to main content</a>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container">
+      <ul>
+        <li><a href="#one">Home</a></li>
+        <li><a href="#two">Research</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#three">Publications</a></li>
+        <li><a href="cv_lorena_acuna.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="one" class="intro" aria-labelledby="name">
+      <div class="intro-text">
+        <h1 id="name">Lorena Acuña-Aguirre</h1>
+        <p class="position">”la Caixa” Junior Leader Fellow<br>Instituto de Astrofísica de Andalucía (IAA-CSIC)</p>
+        <p>Welcome to my webpage!</p>
+        <p>My research focuses on understanding the internal structures and atmospheres of planets outside the Solar System (exoplanets). Are exoplanet interiors well mixed, or does rock separate from gases to form a surface? What are the pressure and temperature conditions at these surfaces, if they exist?</p>
+        <p>To address these questions, I develop numerical models of planetary interiors and atmospheres and combine them with observational data from missions and instruments such as TESS, CHEOPS, ESPRESSO and the James Webb Space Telescope (JWST), using Bayesian inference methods.</p>
+        <p>Before joining IAA-CSIC, I was a postdoctoral researcher in the <a href="https://www.mpia.de/institute/scientific-departments/atmospheric-physics-of-exoplanets">Atmospheric Physics of Exoplanets (APEx) group</a> at the <a href="https://www.mpia.de/en">Max Planck Institute for Astronomy</a> in Heidelberg, Germany. I obtained my PhD in Astrophysics at Aix-Marseille University (France), my MSc in Astrophysics at Lund University (Sweden) and my BSc in Physics at the Universidad Complutense de Madrid (Spain).</p>
+        <p>What drives me to do research is curiosity and the fact that astronomy is fun and a team effort!</p>
+      </div>
+      <aside class="profile" aria-label="Photograph and contact information">
+        <img class="profile-photo" src="foto.jpg" alt="Portrait of Lorena Acuña-Aguirre">
+        <div class="profile-details">
+          <!-- TODO: Replace the placeholder with your new institutional email. -->
+          <p><strong>Email:</strong><br>[new institutional email]</p>
+          <p>Instituto de Astrofísica de Andalucía (IAA-CSIC)<br>Granada, Spain</p>
+          <ul aria-label="Professional and social links">
+            <li><a href="https://orcid.org/0000-0002-9147-7925">ORCID: 0000-0002-9147-7925</a></li>
+            <li><a href="https://github.com/lorenaacuna">GitHub</a></li>
+            <li><a href="https://bsky.app/profile/astrolore.bsky.social">Bluesky: @astrolore.bsky.social</a></li>
+            <li><a href="https://twitter.com/AstroLoreAcuna">Twitter/X: @AstroLoreAcuna</a></li>
+            <li><a href="cv_lorena_acuna.pdf">Curriculum vitae (PDF)</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section id="two" class="content-section" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <p>We humans are interested in knowing whether we are alone in the universe. To truly address this question, we first need to understand what the surface conditions on exoplanets are, or whether a surface even exists. My research explores the physical and chemical processes that determine planetary composition and structure, from low-mass rocky and water-rich planets to gas giants.</p>
+
+      <article class="topic" id="surfaces">
+        <h3>Do exoplanets have a surface?</h3>
+        <p>Are exoplanet interiors well mixed, or does rock separate from gases to form a surface? The mechanisms that favour the formation of a surface (as we know it on Earth) are quite complex. As part of my current fellowship, I am interested in studying these mechanisms by comparing telescope observations of exoplanets, particularly their atmospheric composition, shape and density, with numerical models of their interiors.</p>
+        <p>During my PhD, I studied the transition between super-Earths and sub-Neptunes and contributed to the development of <a href="#msei">MSEI</a>, a self-consistent interior-atmosphere model for low-mass planets. Using observed planetary masses and radii, and host stellar abundances where available, we can estimate planetary bulk composition and interior conditions.</p>
+        <p class="case-studies"><strong>Planetary case studies:</strong> TRAPPIST-1, K2-138, LHS 1140, 55 Cancri e and HD 207897 b.</p>
+        <figure>
+          <img class="figure-mass-radius" src="MR_Intro.jpg" alt="Mass–radius curves from MSEI compared with the super-Earth 55 Cancri e and the sub-Neptune HD 207897 b." loading="lazy">
+          <figcaption>Mass–radius curves generated with MSEI for comparison with the super-Earth 55 Cancri e and sub-Neptune HD 207897 b.</figcaption>
+        </figure>
+      </article>
+
+      <article class="topic" id="interior-atmosphere">
+        <h3>How do planetary interiors and atmospheres interact?</h3>
+        <p>I investigate the thermal and chemical coupling between the interiors of exoplanets and their observable atmospheres. In particular, I am interested in combining interior and atmospheric radiative transfer models with Bayesian estimation methods to interpret observations and better understand the composition of gas giants.</p>
+        <p>In collaboration with APEx (MPIA, Heidelberg) and LAM (Marseille), we developed <a href="#gastli">GASTLI</a>, an open-source Python package that couples interior and atmospheric models for planets with hydrogen and helium envelopes. My work includes modelling the radius evolution of HAT-P-26 b and studying the warm gas giant WASP-80 b. I am also interested in extending this approach to warm sub-Saturns such as WASP-107 b.</p>
+        <p class="case-studies"><strong>Planetary case studies and future work:</strong> HAT-P-26 b, WASP-80 b and WASP-107 b (proposed research).</p>
+        <figure>
+          <!-- A PDF is not a cross-browser img format. Export the original figure
+               to GASTLI_webpage.png and upload it beside this HTML file. -->
+          <img class="figure-wide" src="GASTLI_webpage.png"
+               alt="Diagram of GASTLI's model components and radius evolution curves for HAT-P-26 b at different compositions."
+               loading="lazy" onerror="this.hidden = true; this.style.display = 'none'; this.nextElementSibling.hidden = false;">
+          <div class="image-fallback" hidden>Preview unavailable. The original figure is available as a PDF below.</div>
+          <figcaption>Left: Schematic diagram showing GASTLI's components and structure. Right: Radius evolution models for the hot Neptune HAT-P-26 b for different compositions obtained with GASTLI.
+            <a class="figure-link" href="GASTLI_webpage.pdf">View the original figure (PDF)</a>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="topic" id="stellar-abundances">
+        <h3>What can stars tell us about their planets?</h3>
+        <p>The chemical composition of a star is closely connected to the composition of the planets it hosts. I conducted a line-by-line, differential chemical analysis of a sample of planet hosts, confirming that the Sun is depleted in refractory elements compared to solar twins without exoplanets.</p>
+        <p>However, other planet hosts are very diverse in chemical composition, and their stellar abundances can be used to set constraints on the iron and silicate contents of their planets.</p>
+        <p class="case-studies"><strong>Case studies:</strong> solar twins and planet hosts observed by <em>Kepler</em>.</p>
+        <figure>
+          <img class="figure-mantle" src="mantle_plot.jpg" alt="Plot of estimated mantle compositions for exoplanets discovered by Kepler, based on host stellar abundances." loading="lazy">
+          <figcaption>Mantle composition of a sample of exoplanets discovered by <em>Kepler</em>, based on their host stellar abundances.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="software" class="content-section" aria-labelledby="software-title">
+      <h2 id="software-title">Scientific software</h2>
+      <p>I develop modelling tools to interpret mass, radius and atmospheric data and to obtain constraints on the composition and interior conditions of exoplanets.</p>
+      <article class="topic" id="gastli">
+        <h3>GASTLI</h3>
+        <p>I am the main developer of GASTLI (GAS gianT modeL for Interiors), an open-source Python package developed in collaboration with APEx (MPIA, Heidelberg) and LAM (Marseille). GASTLI couples interior and atmospheric models for planets with H/He envelopes.</p>
+        <ul class="software-links">
+          <li><a href="https://gastli.readthedocs.io/en/latest/">GASTLI documentation</a></li>
+          <li><a href="https://github.com/lorenaacuna/GASTLI/tree/main">GASTLI GitHub repository</a></li>
+          <li><a href="https://www.aanda.org/articles/aa/full_html/2024/08/aa50559-24/aa50559-24.html">GASTLI model paper (Acuña et al. 2024)</a></li>
+        </ul>
+      </article>
+      <article class="topic" id="msei">
+        <h3>MSEI</h3>
+        <p>During my PhD, I contributed to the development of MSEI (Marseille's Super-Earth Interior model, see <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aa965a">Brugger et al. 2017</a>), a self-consistent interior-atmosphere model applicable to low-mass planets across a wide range of irradiations. MSEI is an interior model for rocky and water-rich compositions, as well as planets with CO<sub>2</sub> atmospheres.</p>
+        <p>MSEI can be used to generate mass–radius curves or within a Markov-chain Monte Carlo (MCMC) framework to perform retrievals on observational data and obtain the bulk composition and interior conditions of low-mass planets. All you need is the planetary mass and radius with their respective uncertainties, and the host stellar abundances if available.</p>
+        <p>MSEI has been used to analyse the composition of more than 40 exoplanets, including those in the TRAPPIST-1, K2-138 and LHS 1140 systems. Don't hesitate to contact me if you are interested in using MSEI models for your research.</p>
+      </article>
+    </section>
+
+    <section id="three" class="content-section" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <p>Find all my contributions on <a href="https://orcid.org/0000-0002-9147-7925">ORCID</a>.</p>
+
+      <h3>Gas giant interiors and atmospheres</h3>
+      <ul class="publication-list">
+        <li>GASTLI. An open-source coupled interior-atmosphere model to unveil gas giant composition: <a href="https://www.aanda.org/articles/aa/full_html/2024/08/aa50559-24/aa50559-24.html">Acuña et al. 2024</a></li>
+      </ul>
+
+      <h3>Low-mass planets and applications of MSEI</h3>
+      <ul class="publication-list">
+        <li>Characterisation of the hydrospheres of TRAPPIST-1 planets: <a href="https://www.aanda.org/articles/aa/full_html/2021/03/aa39885-20/aa39885-20.html">Acuña et al. 2021</a></li>
+        <li>Water content trends in K2-138 and other low-mass multiplanetary systems: <a href="https://www.aanda.org/articles/aa/full_html/2022/04/aa42374-21/aa42374-21.html">Acuña et al. 2022</a></li>
+        <li>Interior-atmosphere modelling to assess the observability of rocky planets with JWST: <a href="https://arxiv.org/abs/2305.01250">Acuña, L., Deleuil, M. &amp; Mousis, O. 2023</a></li>
+        <li>Planetary system LHS 1140 revisited with ESPRESSO and TESS: <a href="https://www.aanda.org/articles/aa/full_html/2020/10/aa38922-20/aa38922-20.html">Lillo-Box, Figueira, Leleu, Acuña, et al. 2020</a></li>
+      </ul>
+
+      <h3>Stellar spectroscopy of planet hosts</h3>
+      <ul class="publication-list">
+        <li>Detailed chemical compositions of planet hosting stars: I. Exploration of possible planet signatures: <a href="https://academic.oup.com/mnras/article-abstract/495/4/3961/5841954?redirectedFrom=fulltext">Liu, Yong, Asplund, Wang, Spina, Acuña et al. 2020</a></li>
+        <li>Detailed chemical compositions of planet hosting stars II. Exploration of the interiors of hypothetical exo-Earths: <a href="https://academic.oup.com/mnras/article-abstract/513/4/5829/6573874?redirectedFrom=fulltext">Wang, Quanz, Yong, Liu, Seidler, Acuña et al. 2021</a></li>
+      </ul>
+
+      <h3>Theses</h3>
+      <ul class="publication-list">
+        <li>PhD thesis: <a href="PhD_Thesis.pdf">Modeling the populations of the low mass planets: transition between super-Earths and mini-Neptunes (PDF)</a></li>
+        <li>MSc thesis: <a href="https://lup.lub.lu.se/student-papers/search/publication/8976827">Detailed analysis of the chemical composition of stars harboring Earth-like planets</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Lorena Acuña-Aguirre &middot; Adapted from <a href="https://github.com/mavroudisv/plain-academic">Plain Academic</a>.
+    </div>
+  </footer>
+</body>
+</html>
